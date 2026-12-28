@@ -65,3 +65,30 @@ src/
   server.js      startup and shutdown
 test/            API, limit, retry and restart tests
 ```
+## Tests
+
+Run all 35 tests:
+
+```
+npm test
+```
+
+`✔` means pass and `✖` means fail. A successful run ends with `fail 0`.
+
+Run one file:
+
+```
+node --test test/api.test.js
+node --test test/limits.test.js
+node --test test/retry.test.js
+node --test test/restart.test.js
+```
+
+| File | What it covers |
+|---|---|
+| `api.test.js` | Creating and reading jobs, invalid input, body size, 404 and 500 responses |
+| `limits.test.js` | 10 jobs per minute, 2 running per client, 20 running in total |
+| `retry.test.js` | 3 retries with delays of 1s, 2s and 4s, and the simulated job |
+| `restart.test.js` | Running, queued, done, retrying and rate-limit state after a restart |
+
+Tests control the clock and job results, so they don't wait for real retry delays. Shutdown signals and simultaneous HTTP requests are not tested.
